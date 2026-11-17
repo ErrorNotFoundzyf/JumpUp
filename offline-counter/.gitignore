@@ -1,0 +1,9 @@
+.venv/
+.uv-cache/
+.mpl-cache/
+__pycache__/
+build/
+reports/**
+!reports/.gitkeep
+videos/**
+!videos/.gitkeep

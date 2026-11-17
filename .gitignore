@@ -1,0 +1,56 @@
+# Local IDE, Android SDK, signing files and credentials
+.idea/
+.vscode/
+.codex/
+.agents/
+**/local.properties
+**/.keys/
+**/*.keystore
+**/*.jks
+**/*.p12
+**/*.pfx
+**/*.pem
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build outputs and machine-local caches
+**/.gradle/
+**/.gradle-user-home/
+**/.android/
+**/.kotlin/
+**/build/
+**/.venv/
+**/.uv-cache/
+**/.mpl-cache/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+*.class
+*.log
+
+# Private recordings, phone traces and derived experiment output
+offline-counter/videos/**
+!offline-counter/videos/.gitkeep
+offline-counter/reports/**
+!offline-counter/reports/.gitkeep
+offline-counter/test-csv/
+offline-counter/phone-logs/
+**/jump-test-*.csv
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.mp3
+*.wav
+
+# APKs are local build/delivery artifacts, not source
+*.apk
+*.aab
+*.apks
+*.idsig
+
+# OS metadata
+Thumbs.db
+.DS_Store
