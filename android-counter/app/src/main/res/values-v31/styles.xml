@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.JumpUp" parent="Theme.JumpUp.Base">
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launcher_foreground</item>
+    </style>
+</resources>

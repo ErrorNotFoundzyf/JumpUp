@@ -6,8 +6,8 @@ android {
         applicationId = "cn.family.jumpcounter"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.2.0-test"
+        versionCode = 21
+        versionName = "1.2.12"
         testInstrumentationRunner = "cn.family.jumpcounter.ModelSmokeInstrumentation"
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

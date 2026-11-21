@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.JumpUp" parent="Theme.JumpUp.Base">
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+    </style>
+</resources>

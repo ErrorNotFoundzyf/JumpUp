@@ -44,6 +44,7 @@ offline-counter/phone-logs/
 *.webm
 *.mp3
 *.wav
+!android-counter/app/src/main/assets/voice/*.wav
 
 # APKs are local build/delivery artifacts, not source
 *.apk
