@@ -5,6 +5,7 @@
   <p>用手机摄像头完成跳绳计数、语音训练和记录回顾的原生 Android 应用。</p>
   <p><a href="https://github.com/ErrorNotFoundzyf/JumpUp/releases/latest"><strong>下载 Android APK</strong></a> &nbsp;·&nbsp; <a href="#三步开始">使用方法</a> &nbsp;·&nbsp; <a href="docs/architecture.md">技术设计</a> &nbsp;·&nbsp; <a href="android-counter/README.md">构建说明</a></p>
   <p>Android 8.0+ · 中文语音 · 离线运行 · 无需账号</p>
+  <a href="https://github.com/ErrorNotFoundzyf/JumpUp/actions/workflows/android.yml"><img src="https://github.com/ErrorNotFoundzyf/JumpUp/actions/workflows/android.yml/badge.svg?branch=main" alt="Android 构建检查"></a>
 </div>
 
 ## 三步开始

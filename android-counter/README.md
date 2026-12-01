@@ -31,3 +31,5 @@ GitHub Actions 在提交时构建应用和设备测试包，并运行 JVM 单元
 全新安装没有预置的训练记录。若从早期开发版覆盖安装，升级数据库会一次性清理旧的训练记录和未完成训练。需要保留的历史可在升级前从「设置 → 导出备份」保存，之后再导入。
 
 [MediaPipe 模型许可](app/src/main/assets/MEDIAPIPE-LICENSE.txt)和[语音资源说明](app/src/main/assets/voice/README.md)随工程提供。
+
+设备集成检查使用 [MediaPipe 官方姿态示例图](https://storage.googleapis.com/mediapipe-assets/pose.jpg)。
