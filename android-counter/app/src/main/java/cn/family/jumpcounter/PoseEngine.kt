@@ -6,7 +6,6 @@ import android.graphics.Matrix
 import android.graphics.Rect
 import android.os.SystemClock
 import androidx.camera.core.ImageProxy
-import cn.family.jumpcounter.counter.AlternatingJumpCounterV3
 import cn.family.jumpcounter.counter.MotionFeatures
 import com.google.mediapipe.framework.image.BitmapImageBuilder
 import com.google.mediapipe.tasks.core.BaseOptions
@@ -23,8 +22,6 @@ data class PoseFrame(val at: Long,val points: List<PosePoint>,val width: Int,val
     val entryReady: Boolean get()=bodyReliable && points.size==33 && scale>=.03 && (27..32).any { i ->
         val p=points[i];p.visible&&p.x in .02f.. .98f&&p.y in .02f.. .98f&&p.y>maxOf(points[23].y,points[24].y) }
     fun motionPose(origin: Long=0)=MotionFeatures.Pose(at-origin,width,height,points.map { doubleArrayOf(it.preciseX,it.preciseY,it.visibility.toDouble(),it.presence.toDouble()) }.toTypedArray())
-    fun counterFrame()=AlternatingJumpCounterV3.Frame(at,bodyY,scale,bodyReliable,points.getOrNull(23)?.y?.toDouble()?:0.0,
-        points.getOrNull(24)?.y?.toDouble()?:0.0,points.getOrNull(27)?.y?.toDouble()?:0.0,points.getOrNull(28)?.y?.toDouble()?:0.0,feetReliable)
 }
 
 /** Model creation, recovery, inference and destruction stay on the camera analysis thread. */

@@ -1,64 +1,33 @@
-# JumpUp · 跳绳小助手
+# Android 工程
 
-原生 Kotlin / CameraX / MediaPipe 安卓 APP。当前版本 **1.2.12**，名称「跳绳助手」，采用绿白界面、图标文字底栏、固定首页与全屏相机；无需账号或服务器，数据仅存手机 SQLite。
+JumpUp 是原生 Android 应用。启动入口为 `JumpUpActivity`，构建配置位于 [`app/build.gradle.kts`](app/build.gradle.kts)。
 
-## 功能
+## 环境
 
-- 计时跳：30 秒、1 / 2 / 3 / 5 / 10 分钟或自定义，倒计时到点结束。
-- 计数分组：每组目标次数、组数、组间休息；实时展示总目标，达标后休息，末组直接结束；每组用时正计时记录。
-- 单人开始：点击后不限时等待入镜，稳定就绪后显示并中文播报“三、二、一、开始！”。没有固定的 5 秒就位阶段。
-- 暂停 / 继续：保留次数与时间；训练恢复先等待入镜并倒数，休息恢复接续剩余休息。后台、锁屏及相机管线故障会暂停。
-- 绊绳、整理绳子、普通识别不足：动作计数停止，训练时间继续；恢复跳绳后自动接着数。
-- 休息末尾倒数、提前开始、延长休息 30 秒；未就绪时等待入镜，不空跑下一组。
-- 结果、分组明细、按组手动修正且保留原始值、今日汇总、历史查询与删除。
-- SQLite 保存记录与恢复进度；异常退出后可恢复最近持久化进度，恢复时保持暂停；可能有少量未保存尾部数据。
-- JSON 完整备份与恢复，先校验再确认导入，按训练 ID 去重，保留已有记录及手动修正。
-- 日期日历筛选、手动补记 / 编辑 / 删除。手动记录独立标记来源，未填写用时保留为空，不伪造算法计数和完成组数。备份格式 v2，仍支持导入 v1。
-- 计时最佳按训练时长列出最高次数和达成时间，两类训练模式切换时卡片保持对齐。训练记录页显示累计次数、天数和用时。
-- 按钮清除 elevation / stateListAnimator 阴影，训练页面始终可退出。倒数试听采用预加载音频在 0 / 1 / 2 / 3 秒四个节点播放，与训练节奏一致。
-- 141 个预录中文语音文件随 APK 提供，媒体音量控制；可选每 10 / 50 次报数。
-- 诊断工具集中提供 CPU 切换、实际识别频率、耗时和可选关键点 CSV；不录像。
+- JDK 17，Gradle 使用仓库自带的 Wrapper。
+- Android SDK Platform 37.0 和 Build-Tools 37.0.0。
+- 运行设备需要 Android 8.0（API 26）或以上及可用摄像头。
 
-## 计数引擎
+用 Android Studio 打开本目录并同步 Gradle，或在本目录运行：
 
-生产入口为 `JumpUpActivity.kt`，通过 `FrozenJumpCounter.java` 接入冻结基线 `app-v1-2026-11-18`：Full 姿态模型、身体候选、两个固定动作分类器、上下文手部过滤、单侧脚部恢复和异常人体区域重检测。
-
-`StreamingBodyCandidates.java` 仅在冻结候选器上增加有界诊断队列；`FrozenModels.java` 内的数值树由本地冻结基线导出。原 `MainActivity`、`TrainingSession`、V3 适配器保留作历史对照。
-
-全部 26 组固定关键点配置的生产 Java 接受事件时间与 Python 一致，两个分类器分数一致，特征最大绝对差约 `1.4e-13`。这是移植一致性检查；目标手机的相机输出、速度、持续运行和跳绳准确率仍需真机复测。姿态不能直接证明绳子成功过脚。
-
-## 构建
-
-使用 JDK 17、SDK 37、Gradle 9.4.1，最低 Android 8.0（API 26）。当前机器继续使用 E 盘原工具链：
-
-```powershell
-.\build-local.ps1
+```bash
+./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
-通用机器可通过 Android Studio 配置 `local.properties` 后执行：
+Windows 将 `./gradlew` 换成 `.\gradlew.bat`。安装包在 `app/build/outputs/apk/debug/app-debug.apk`。首次构建需要下载工具和依赖，模型与语音文件随源码提供。
 
-```powershell
-.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest
-```
+## 验证
 
-本地 `.keys/debug.keystore` 用于同签名覆盖安装，请单独保管，不上传仓库。没有原密钥的新克隆可构建，但默认调试签名无法直接覆盖原家庭安装包。
+| 检查 | 命令和覆盖范围 |
+| --- | --- |
+| JVM 单元测试 | `:app:testDebugUnitTest`，覆盖训练状态、倒数节奏、暂停恢复和统计规则。 |
+| 静态检查 | `:app:lintDebug`。 |
+| 设备集成检查 | 连接测试设备后运行 `:app:connectedDebugAndroidTest`，检查姿态模型、语音资源、本地数据库和界面流程。 |
 
-全新安装从空训练数据库开始。从数据库版本 1 或 2 升级时，首次打开会一次性清空旧训练记录与未完成训练。从 1.2.11 覆盖升级到 1.2.12 时，已新增的记录会继续保留。
+GitHub Actions 在提交时构建应用和设备测试包，并运行 JVM 单元测试及 lint。
 
-主安装包位于 `app/build/outputs/apk/debug/app-debug.apk`。APK 作为本地交付产物管理。
+## 本地数据
 
-## 验证与回放
+全新安装没有预置的训练记录。若从早期开发版覆盖安装，升级数据库会一次性清理旧的训练记录和未完成训练。需要保留的历史可在升级前从「设置 → 导出备份」保存，之后再导入。
 
-冻结计数器的历史回放使用本机留存的关键点与报告。代码仓库不包含私人视频与轨迹，因此新克隆不能直接复现这些历史数据。
-
-新版 CSV 为 schema 3，包含训练标识、组号、分段、完整关键点置信度、原始及手动修正结果（如果当前选择了该次结果），可区分暂停分段与达标结束；最多保留 10000 帧，截断日志明确标记，不作为整次回放通过依据。日志默认关闭，在“设置 → 诊断工具”开启后对下一轮生效，应用重启会丢失尚未导出的内存日志。
-
-旧 schema 2 日志仍使用 `tools/replay-csv.ps1`。旧 V3 验证说明保留在 [0.2.0 验证记录](../docs/counter-validation-v0.2.0.md)。
-
-设备集成检查由 `ModelSmokeInstrumentation` 执行：真实本地 Full / Lite 模型、中文 WAV 解码、隔离 SQLite 数据库与备份校验，以及原生首页 / 历史 / 设置导航。
-
-## 离线资源与权限
-
-主 APK 只申请相机权限，移除 INTERNET / ACCESS_NETWORK_STATE，不申请麦克风或全盘存储权限；系统文件选择器用于导入导出。模型与中文语音随包提供，不依赖首次联网。
-
-模型许可证见 `app/src/main/assets/MEDIAPIPE-LICENSE.txt`。语音来源与重生成方式见 `app/src/main/assets/voice/README.md`。
+[MediaPipe 模型许可](app/src/main/assets/MEDIAPIPE-LICENSE.txt)和[语音资源说明](app/src/main/assets/voice/README.md)随工程提供。

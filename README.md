@@ -1,48 +1,33 @@
-# JumpUp
+<div align="center">
+  <img src="android-counter/app/src/main/res/drawable-nodpi/jumpup_logo.png" width="104" alt="JumpUp 应用图标">
+  <h1>JumpUp · 跳绳助手</h1>
+  <p><strong>立好手机，走进画面，听到「开始」就开跳。</strong></p>
+  <p>用手机摄像头完成跳绳计数、语音训练和记录回顾的原生 Android 应用。</p>
+  <p><a href="https://github.com/ErrorNotFoundzyf/JumpUp/releases/latest"><strong>下载 Android APK</strong></a> &nbsp;·&nbsp; <a href="#三步开始">使用方法</a> &nbsp;·&nbsp; <a href="docs/architecture.md">技术设计</a> &nbsp;·&nbsp; <a href="android-counter/README.md">构建说明</a></p>
+  <p>Android 8.0+ · 中文语音 · 离线运行 · 无需账号</p>
+</div>
 
-为家庭自用开发的原生安卓跳绳计数 APP。使用 CameraX 和本地 MediaPipe Pose Landmarker 实时分析身体动作，提供定时计数、入镜后倒数、暂停/继续及测试日志导出。核心运行无需账号或服务器，不录制、上传摄像头画面。
+## 三步开始
 
-当前版本为 **1.2.12**，应用名称「跳绳助手」。首页提供计时跳、分组跳和计时最佳记录，训练记录页支持日期筛选、手动补记、编辑与删除，语音和 SQLite 均在手机本地运行。
+1. **选训练方式。**「计时跳」到点结束，适合挑战固定时长。「分组跳」按每组次数达标，可设置组数及组间休息。
+2. **让全身入镜。** 将手机立稳，镜头拍到头和脚。站稳后，应用语音倒数并开始训练，无需走回手机旁操作。
+3. **回顾结果。** 查看用时、次数和每组明细，按日期筛选记录，并和自己相同时长的最佳成绩比较。
 
-计数引擎使用 `app-v1-2026-11-18` 冻结基线，包含动作分类、手脚与中断判断、单侧恢复和异常人体区域重检测。Java 计数引擎的 26 组本地关键点回放与冻结版一致。详细说明见 [Android 工程说明](android-counter/README.md)。
-
-产品范围见 [产品需求文档](docs/jump-rope-app-prd.md)。
-
-## 目录
-
-| 路径 | 内容 |
+| 功能 | 体验 |
 | --- | --- |
-| [android-counter/](android-counter/) | Android 工程、Full/Lite 模型、单元测试及日志回放工具 |
-| [offline-counter/](offline-counter/) | 视频关键点提取、固定算法回放及历史候选实验源码 |
-| [docs/](docs/) | 产品需求、试用指南、验证记录和优化设计 |
-| [deliverables/](deliverables/) | 本地试用说明和 APK 校验记录；APK 文件本身不入库 |
+| 训练助手 | 实时显示次数和时间。可选每 10 或 50 次报数，组间休息结束前有语音提醒。 |
+| 暂停与恢复 | 暂停保留本组次数和用时。恢复训练前重新确认站位，应用意外退出后可找回最近保存的进度。 |
+| 记录管理 | 支持手动补记、修改和删除。自动训练的修正结果与原始次数分开保存。换手机时可手动导入 JSON 备份。 |
 
-## 构建 Android APP
+## 从摄像头到训练记录
 
-使用 Android Studio 打开 `android-counter/`。项目按 JDK 17、Android SDK 37、Gradle 9.4.1 配置；SDK 路径由 Android Studio 生成的 `local.properties` 指定，不提交本机 SDK 路径。
+**CameraX 取帧 → MediaPipe 提取姿态 → 动作候选与确认 → 训练结算 → SQLite**
 
-Windows 命令行构建：
+计数器根据身体的周期性起落提出候选，结合脚部、手腕和相邻动作的证据确认，降低走动或整理绳子时的误计。训练状态机独立管理倒数、训练、休息和暂停，统一控制界面、语音和记录保存。[查看组件职责和数据流](docs/architecture.md)。
 
-```powershell
-cd android-counter
-.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
-```
+相机画面在设备上处理，应用不录制或上传视频。计数依赖姿态和站位，遮挡、取景不全或光线不足时可能漏计或误计。
 
-构建产物为 `android-counter/app/build/outputs/apk/debug/app-debug.apk`。模型已随源码提供；首次构建需下载 Gradle 和依赖，APP 安装后核心功能可离线运行。
+## 下载与构建
 
-若本机已有 `android-counter/.keys/debug.keystore`，构建继续使用该密钥，以便覆盖安装旧测试版。新克隆且没有该文件时，使用 Android 的默认调试签名；它不能直接覆盖由原家庭测试密钥签名的安装包。原密钥请在本地单独备份，不上传仓库。
-
-详细功能、运行限制与设备测试说明见 [Android 工程说明](android-counter/README.md)和[手机试用指南](docs/counter-test-guide.md)。
-
-## 离线分析
-
-```powershell
-python -m venv offline-counter/.venv
-.\offline-counter\.venv\Scripts\python.exe -m pip install -r offline-counter/requirements.txt
-```
-
-再按 [离线分析说明](offline-counter/README.md)准备自己的录像并执行相应工具。原始视频、手机 CSV、模型推理缓存和历史实验报告均保留在本地，不随源码上传。因此，依赖这些历史文件的完整回归脚本需要相应本地数据才能运行，仓库本身不构成完整数据集。
-
-关键点模型使用 APP 内同一份 Full/Lite 文件；离线电脑 CPU 推理与目标手机 GPU 输出、采样节奏可能不同，最终效果仍需真机验证。
-
-第三方模型声明见 [MediaPipe 许可证](android-counter/app/src/main/assets/MEDIAPIPE-LICENSE.txt)。
+- **直接体验：** 在 [GitHub Releases](https://github.com/ErrorNotFoundzyf/JumpUp/releases/latest) 下载 APK。全新安装从空训练记录开始。
+- **从源码构建：** 用 Android Studio 打开 [`android-counter/`](android-counter/)。工程包含所需的模型和语音资源。[开发环境与验证命令](android-counter/README.md)。

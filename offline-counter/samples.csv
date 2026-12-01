@@ -1,5 +1,0 @@
-filename,speed,actual_count,notes
-30s_110.mp4,,110,user filename label; analyze whole file without duration truncation
-30s_123.mp4,,123,user filename label; analyze whole file without duration truncation
-36s_100.mp4,,100,user filename label; analyze whole file without duration truncation
-60s_206.mp4,,206,user filename label; analyze whole file without duration truncation
